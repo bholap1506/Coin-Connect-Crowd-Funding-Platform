@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-tide; outline-style: solid; }
+}
+
+@layer components {
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .input {
+    @apply w-full rounded-md border border-rule bg-white px-3 py-2 text-base text-ink
+           placeholder:text-ink/40 focus:border-tide focus:outline-none focus:ring-2 focus:ring-tide/30;
+  }
+  .input-error { @apply border-danger focus:border-danger focus:ring-danger/30; }
+  .field-error { @apply mt-1 text-sm text-danger; }
+  .ledger-row { @apply flex items-baseline justify-between gap-4 border-b border-rule py-2; }
+  .ledger-total { @apply border-t-4 border-double border-ink pt-3; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
